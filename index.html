@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Quiz de autoconhecimento sobre orgulho e humildade — uma ferramenta para reflexão espiritual."
+    />
+    <title>Orgulho ou Humildade? — Quiz de Autoconhecimento</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <!-- TELA 1: Introdução -->
+      <section
+        id="screen-intro"
+        class="screen active"
+        aria-labelledby="intro-title"
+      >
+        <div class="screen-content">
+          <div class="dft-logo" aria-label="Logo DFT">
+            <svg
+              viewBox="0 0 200 60"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Símbolo ≠DFT"
+            >
+              <text
+                x="0"
+                y="52"
+                font-family="Arial Black, Arial, sans-serif"
+                font-weight="900"
+                font-size="58"
+                fill="#111111"
+                letter-spacing="-2"
+              >
+                ≠DFT
+              </text>
+            </svg>
+          </div>
+          <h1 id="intro-title">Orgulho ou Humildade?</h1>
+          <p class="intro-subtitle">Um quiz de autoconhecimento</p>
+          <p class="intro-description">
+            Nenhum de nós está totalmente livre do orgulho, nem totalmente
+            destituído de humildade. Este quiz convida você a uma reflexão
+            honesta sobre padrões do seu dia a dia, sem julgamento, mas com
+            sinceridade.
+          </p>
+          <p class="intro-instructions">
+            São 10 perguntas, cada uma com 30 segundos para responder. Confie na
+            sua primeira reação, ela costuma ser a mais honesta.
+          </p>
+          <button
+            id="btn-start"
+            class="btn btn-primary"
+            aria-label="Começar o quiz"
+          >
+            Começar
+          </button>
+        </div>
+      </section>
+
+      <!-- TELA 2: Pergunta -->
+      <section
+        id="screen-question"
+        class="screen"
+        aria-labelledby="question-text"
+        aria-live="polite"
+      >
+        <div class="screen-content">
+          <div class="progress-bar-wrapper" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="timer-row">
+            <p
+              id="progress-label"
+              class="progress-label"
+              aria-live="polite"
+              aria-atomic="true"
+            ></p>
+            <p
+              id="timer-label"
+              class="timer-label"
+              aria-live="polite"
+              aria-atomic="true"
+            ></p>
+          </div>
+          <div class="timer-bar-wrapper" aria-hidden="true">
+            <div id="timer-bar" class="timer-bar"></div>
+          </div>
+
+          <div class="question-card">
+            <p id="question-text" class="question-text"></p>
+          </div>
+
+          <fieldset id="options-fieldset" class="options-list">
+            <!-- Opções geradas via JS -->
+          </fieldset>
+
+          <button
+            id="btn-confirm"
+            class="btn btn-primary btn-confirm"
+            aria-label="Confirmar resposta"
+            disabled
+          >
+            Confirmar
+          </button>
+
+          <button
+            id="btn-back"
+            class="btn btn-back"
+            aria-label="Voltar para a pergunta anterior"
+          >
+            &larr; Voltar
+          </button>
+        </div>
+      </section>
+
+      <!-- TELA 3: Resultado -->
+      <section
+        id="screen-result"
+        class="screen"
+        aria-labelledby="result-category"
+      >
+        <div class="screen-content">
+          <p class="result-label">Seu resultado</p>
+          <h2 id="result-category" class="result-category"></h2>
+          <p id="result-description" class="result-description"></p>
+          <blockquote
+            id="result-reflection"
+            class="result-reflection"
+          ></blockquote>
+
+          <div class="result-buttons">
+            <button
+              id="btn-restart"
+              class="btn btn-primary"
+              aria-label="Refazer o teste desde o início"
+            >
+              Refazer teste
+            </button>
+            <button
+              id="btn-share"
+              class="btn btn-secondary"
+              aria-label="Compartilhar este quiz"
+            >
+              <span id="share-icon" aria-hidden="true">&#8599;</span>
+              Compartilhar
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
